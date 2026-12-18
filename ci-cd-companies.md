@@ -1,28 +1,19 @@
 # Google, Meta va Amazonning CI/CD amaliyoti
 
-CI/CD — kodni tez, xavfsiz va ishonchli tarzda testlash, yig‘ish va production muhitiga chiqarish jarayonidir.
+### 1. Google
 
-## Google
+- Google kodlarni yagona katta repozitoriyda (**monorepo**) saqlaydi.
+- Har bir o‘zgarish avtomatik ravishda build qilinadi va millionlab avtomatlashtirilgan testlardan (CI) o‘tkaziladi.
+- Bu xatolarni production’ga chiqmasdan oldin tezda aniqlash va kod sifatini yuqori ushlab turish imkonini beradi.
 
-- Buyuk mono repo orqali birlashtirilgan kodni ishlatadi.
-- Har bir o‘zgarish uchun avtomatik testlar, kod tekshiruvi va xavfsizlik tekshiruvlari o‘tkaziladi.
-- Nomutanosiblikni kamaytirish uchun kengaytirilgan test va yig‘ish tizimlaridan foydalaniladi.
-- Yangi versiyalarni asta-sekin chiqarib, monitoring orqali muammolarni kuzatadi.
+### 2. Meta (Facebook)
 
-## Meta
+- Meta’da dasturchilar har kuni minglab kod o‘zgarishlarini avtomatik test va review orqali asosiy branch’ga qo‘shishadi.
+- Yangilanishlar dastlab kichik foydalanuvchilar guruhiga (**canary deploy**) chiqariladi.
+- Agar muammo yoki xatolik kuzatilmasa, avtomatik ravishda barcha foydalanuvchilarga tarqatiladi (CD).
 
-- CI/CD orqali juda katta miqdordagi kod o‘zgarishlari avtomatik tekshiriladi.
-- Unit, integratsiya va samaradorlik testlari mustahkam avtomatlashtirilgan.
-- O‘zgarishlar avval kichik guruhlarga, keyin kengroq auditoriyaga bosqichma-bosqich tarqatiladi.
-- Kodni tezkor tekshirish va avtomatik test natijalariga asoslangan deploy strategiyasini qo‘llaydi.
+### 3. Amazon
 
-## Amazon
-
-- Mikroservislar va bulut infratuzilmasi uchun alohida deployment pipeline’laridan foydalanadi.
-- Infratuzilmani kod sifatida boshqarish orqali environment’larni takrorlanadigan qiladi.
-- Blue-green va canary deployment kabi usullar bilan xavfni kamaytiradi.
-- Avtomatik test, monitoring, rollback va xavfsizlik tekshiruvlarini rivojlanish jarayoniga birlashtiradi.
-
-## Xulosa
-
-Google, Meta va Amazon kompaniyalari CI/CD yordamida kodni tez tekshiradi, deploy qilish xavfini kamaytiradi va ishonchli yangilanishlarni avtomatlashtiradi.
+- Amazon **mikroservislar** arxitekturasidan foydalanadi — har bir servis alohida jamoaga tegishli.
+- Har bir jamoa o‘zining avtomatik CI/CD pipeline’i (`test -> build -> deploy`) orqali boshqalarni kutmasdan servisni mustaqil va tez-tez yangilab turadi.
+- Bu yangi funksiyalarni foydalanuvchilarga juda tez yetkazib berishni ta'minlaydi.
